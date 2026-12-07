@@ -1,0 +1,9 @@
+node_modules/
+.vitest-cache/
+src/generated/
+keys/
+out/
+.env
+.env.*
+*.keypair.json
+*.tsbuildinfo

@@ -1,0 +1,38 @@
+{
+  "name": "pnl-predict",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PNL Predict: trader prediction markets on the PREDICT (pm-AMM) engine, Solana Devnet test funds only.",
+  "engines": {
+    "node": ">=22.19.0 <23"
+  },
+  "scripts": {
+    "generate": "prisma generate",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "life": "node scripts/life.cjs",
+    "life:check": "node scripts/life.cjs --dry"
+  },
+  "dependencies": {
+    "@anchor-lang/core": "1.2.2",
+    "@pm-amm/sdk": "0.2.0",
+    "@prisma/adapter-pg": "7.9.1",
+    "@prisma/client": "7.9.1",
+    "@solana/spl-token": "0.4.15",
+    "@solana/web3.js": "1.99.0",
+    "bs58": "6.0.0",
+    "server-only": "0.0.1",
+    "tweetnacl": "1.0.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.11",
+    "@electric-sql/pglite-socket": "0.2.14",
+    "@types/node": "24.13.3",
+    "prisma": "7.10.0",
+    "typescript": "5.9.3",
+    "vitest": "4.1.11"
+  },
+  "license": "MIT"
+}

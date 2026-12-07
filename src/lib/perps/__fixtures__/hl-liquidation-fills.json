@@ -1,0 +1,122 @@
+{
+ "note": "Real Hyperliquid userFillsByTime rows, read 2026-12-03 from the public info door; trimmed, not edited. liquidated = 0x1f250df59a777d61cb8bd043c12970f3afe4f925: its BTC short was liquidated by two market orders (oid 622328243394: 24 fills at one time and one hash; oid 622328669321: 92 fills), three of the first order and one of the second kept here. maker = 0x382bf59b250a3167a8b86862c2c56cd870353e39, a resting maker whose fill against the liquidation carries the same liquidation object with liquidatedUser = the other wallet, and its own oid.",
+ "liquidated": "0x1f250df59a777d61cb8bd043c12970f3afe4f925",
+ "maker": "0x382bf59b250a3167a8b86862c2c56cd870353e39",
+ "firstOrder": [
+  {
+   "coin": "BTC",
+   "px": "59980.0",
+   "sz": "0.2412",
+   "side": "B",
+   "time": 1796230247480,
+   "startPosition": "-173.59693",
+   "dir": "Close Short",
+   "closedPnl": "-75.2544",
+   "hash": "0x0fcac481653945e21144044a166347000005dc67003c64b4b3936fd4243d1fcc",
+   "oid": 622328243394,
+   "crossed": true,
+   "fee": "3.761465",
+   "tid": 601549174930150,
+   "liquidation": {
+    "liquidatedUser": "0x1f250df59a777d61cb8bd043c12970f3afe4f925",
+    "markPx": "59978.0",
+    "method": "market"
+   },
+   "feeToken": "USDC",
+   "twapId": null
+  },
+  {
+   "coin": "BTC",
+   "px": "59980.0",
+   "sz": "0.06669",
+   "side": "B",
+   "time": 1796230247480,
+   "startPosition": "-173.35573",
+   "dir": "Close Short",
+   "closedPnl": "-20.80728",
+   "hash": "0x0fcac481653945e21144044a166347000005dc67003c64b4b3936fd4243d1fcc",
+   "oid": 622328243394,
+   "crossed": true,
+   "fee": "1.040017",
+   "tid": 363237143958420,
+   "liquidation": {
+    "liquidatedUser": "0x1f250df59a777d61cb8bd043c12970f3afe4f925",
+    "markPx": "59978.0",
+    "method": "market"
+   },
+   "feeToken": "USDC",
+   "twapId": null
+  },
+  {
+   "coin": "BTC",
+   "px": "59980.0",
+   "sz": "0.03182",
+   "side": "B",
+   "time": 1796230247480,
+   "startPosition": "-173.28904",
+   "dir": "Close Short",
+   "closedPnl": "-9.92784",
+   "hash": "0x0fcac481653945e21144044a166347000005dc67003c64b4b3936fd4243d1fcc",
+   "oid": 622328243394,
+   "crossed": true,
+   "fee": "0.496226",
+   "tid": 172826432635299,
+   "liquidation": {
+    "liquidatedUser": "0x1f250df59a777d61cb8bd043c12970f3afe4f925",
+    "markPx": "59978.0",
+    "method": "market"
+   },
+   "feeToken": "USDC",
+   "twapId": null
+  }
+ ],
+ "secondOrder": [
+  {
+   "coin": "BTC",
+   "px": "60166.0",
+   "sz": "0.38646",
+   "side": "B",
+   "time": 1796230259260,
+   "startPosition": "-138.87755",
+   "dir": "Close Short",
+   "closedPnl": "-192.45708",
+   "hash": "0x12be3d36c732914e1437044a1663e70000f9551c6235b020b686e88986366b38",
+   "oid": 622328669321,
+   "crossed": true,
+   "fee": "6.045455",
+   "tid": 344505157393770,
+   "liquidation": {
+    "liquidatedUser": "0x1f250df59a777d61cb8bd043c12970f3afe4f925",
+    "markPx": "60137.0",
+    "method": "market"
+   },
+   "feeToken": "USDC",
+   "twapId": null
+  }
+ ],
+ "makerSide": [
+  {
+   "coin": "BTC",
+   "px": "60181.0",
+   "sz": "3.32542",
+   "side": "A",
+   "time": 1796230259260,
+   "startPosition": "-34.41874",
+   "dir": "Open Short",
+   "closedPnl": "0.0",
+   "hash": "0x12be3d36c732914e1437044a1663e70000f9551c6235b020b686e88986366b38",
+   "oid": 622328668764,
+   "crossed": false,
+   "fee": "-6.003813",
+   "tid": 746977810668808,
+   "cloid": "0x3446f5938e4964a0000000004b430001",
+   "liquidation": {
+    "liquidatedUser": "0x1f250df59a777d61cb8bd043c12970f3afe4f925",
+    "markPx": "60137.0",
+    "method": "market"
+   },
+   "feeToken": "USDC",
+   "twapId": null
+  }
+ ]
+}

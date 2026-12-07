@@ -1,0 +1,664 @@
+{
+ "note": "Real clearinghouseState (main + xyz dex) and portfolio (last two points per window), read 2026-10-28.",
+ "legendMain": {
+  "marginSummary": {
+   "accountValue": "207223.141252",
+   "totalNtlPos": "2106300.21844",
+   "totalRawUsd": "-1899077.0771880001",
+   "totalMarginUsed": "210630.021844"
+  },
+  "crossMarginSummary": {
+   "accountValue": "207223.141252",
+   "totalNtlPos": "2106300.21844",
+   "totalRawUsd": "-1899077.0771880001",
+   "totalMarginUsed": "210630.021844"
+  },
+  "crossMaintenanceMarginUsed": "105315.010922",
+  "withdrawable": "0.0",
+  "assetPositions": [
+   {
+    "type": "oneWay",
+    "position": {
+     "coin": "ENA",
+     "szi": "226643.0",
+     "leverage": {
+      "type": "cross",
+      "value": 10
+     },
+     "entryPx": "0.209625",
+     "positionValue": "47386.51844",
+     "unrealizedPnl": "-123.73673",
+     "returnOnEquity": "-0.026044215",
+     "liquidationPx": null,
+     "marginUsed": "4738.651844",
+     "maxLeverage": 10,
+     "cumFunding": {
+      "allTime": "23.345772",
+      "sinceOpen": "23.345772",
+      "sinceChange": "6.479879"
+     }
+    }
+   },
+   {
+    "type": "oneWay",
+    "position": {
+     "coin": "ZEC",
+     "szi": "1562.15",
+     "leverage": {
+      "type": "cross",
+      "value": 10
+     },
+     "entryPx": "1196.7315",
+     "positionValue": "2058913.7",
+     "unrealizedPnl": "189439.478922",
+     "returnOnEquity": "1.013330255",
+     "liquidationPx": "961.2307190886",
+     "marginUsed": "205891.37",
+     "maxLeverage": 10,
+     "cumFunding": {
+      "allTime": "10746.09118",
+      "sinceOpen": "10746.09118",
+      "sinceChange": "0.0"
+     }
+    }
+   }
+  ],
+  "time": 1793176276840
+ },
+ "hip3Main": {
+  "marginSummary": {
+   "accountValue": "126103.602394",
+   "totalNtlPos": "133593.289575",
+   "totalRawUsd": "1478.252689",
+   "totalMarginUsed": "4603.580407"
+  },
+  "crossMarginSummary": {
+   "accountValue": "126103.602394",
+   "totalNtlPos": "133593.289575",
+   "totalRawUsd": "1478.252689",
+   "totalMarginUsed": "4603.580407"
+  },
+  "crossMaintenanceMarginUsed": "2301.790203",
+  "withdrawable": "107733.519063",
+  "assetPositions": [
+   {
+    "type": "oneWay",
+    "position": {
+     "coin": "BTC",
+     "szi": "0.82529",
+     "leverage": {
+      "type": "cross",
+      "value": 40
+     },
+     "entryPx": "80888.0",
+     "positionValue": "67279.29138",
+     "unrealizedPnl": "523.219857",
+     "returnOnEquity": "0.3135114725",
+     "liquidationPx": null,
+     "marginUsed": "1681.982284",
+     "maxLeverage": 40,
+     "cumFunding": {
+      "allTime": "-11922.251539",
+      "sinceOpen": "2.834637",
+      "sinceChange": "0.0"
+     }
+    }
+   },
+   {
+    "type": "oneWay",
+    "position": {
+     "coin": "ETH",
+     "szi": "26.0326",
+     "leverage": {
+      "type": "cross",
+      "value": 25
+     },
+     "entryPx": "2357.76",
+     "positionValue": "61830.02826",
+     "unrealizedPnl": "451.364314",
+     "returnOnEquity": "0.1838441426",
+     "liquidationPx": null,
+     "marginUsed": "2473.20113",
+     "maxLeverage": 25,
+     "cumFunding": {
+      "allTime": "-2997.370658",
+      "sinceOpen": "2.13318",
+      "sinceChange": "0.0"
+     }
+    }
+   },
+   {
+    "type": "oneWay",
+    "position": {
+     "coin": "ONDO",
+     "szi": "-8013.0",
+     "leverage": {
+      "type": "cross",
+      "value": 10
+     },
+     "entryPx": "0.416182",
+     "positionValue": "3370.2678",
+     "unrealizedPnl": "-35.401074",
+     "returnOnEquity": "-0.1061543891",
+     "liquidationPx": "15.135000075",
+     "marginUsed": "337.02678",
+     "maxLeverage": 10,
+     "cumFunding": {
+      "allTime": "-30.38165",
+      "sinceOpen": "-0.990423",
+      "sinceChange": "0.0"
+     }
+    }
+   },
+   {
+    "type": "oneWay",
+    "position": {
+     "coin": "HYPE",
+     "szi": "-13.65",
+     "leverage": {
+      "type": "cross",
+      "value": 10
+     },
+     "entryPx": "81.6773",
+     "positionValue": "1113.702135",
+     "unrealizedPnl": "1.193046",
+     "returnOnEquity": "0.0107009701",
+     "liquidationPx": "8719.4278340834",
+     "marginUsed": "111.370213",
+     "maxLeverage": 10,
+     "cumFunding": {
+      "allTime": "-0.511275",
+      "sinceOpen": "0.0",
+      "sinceChange": "0.0"
+     }
+    }
+   }
+  ],
+  "time": 1793176530400
+ },
+ "hip3Xyz": {
+  "marginSummary": {
+   "accountValue": "25120.096261",
+   "totalNtlPos": "30033.7292",
+   "totalRawUsd": "54978.119861",
+   "totalMarginUsed": "1006.98116"
+  },
+  "crossMarginSummary": {
+   "accountValue": "25120.096261",
+   "totalNtlPos": "30033.7292",
+   "totalRawUsd": "54978.119861",
+   "totalMarginUsed": "1006.98116"
+  },
+  "crossMaintenanceMarginUsed": "503.49058",
+  "withdrawable": "17679.104715",
+  "assetPositions": [
+   {
+    "type": "oneWay",
+    "position": {
+     "coin": "xyz:XYZ100",
+     "szi": "-1.0053",
+     "leverage": {
+      "type": "cross",
+      "value": 30
+     },
+     "entryPx": "29729.52",
+     "positionValue": "29945.8764",
+     "unrealizedPnl": "-58.785176",
+     "returnOnEquity": "-0.0590072572",
+     "liquidationPx": "53873.4021368713",
+     "marginUsed": "998.19588",
+     "maxLeverage": 30,
+     "cumFunding": {
+      "allTime": "-277.337618",
+      "sinceOpen": "-1.601255",
+      "sinceChange": "0.0"
+     }
+    }
+   },
+   {
+    "type": "oneWay",
+    "position": {
+     "coin": "xyz:SKHY",
+     "szi": "0.56",
+     "leverage": {
+      "type": "cross",
+      "value": 10
+     },
+     "entryPx": "155.4163",
+     "positionValue": "87.8528",
+     "unrealizedPnl": "0.819618",
+     "returnOnEquity": "0.0941730477",
+     "liquidationPx": null,
+     "marginUsed": "8.78528",
+     "maxLeverage": 10,
+     "cumFunding": {
+      "allTime": "0.456606",
+      "sinceOpen": "0.030269",
+      "sinceChange": "0.0"
+     }
+    }
+   }
+  ],
+  "time": 1793176531827
+ },
+ "hip3Portfolio": [
+  [
+   "day",
+   {
+    "accountValueHistory": [
+     [
+      1793174640094,
+      "150537.401968"
+     ],
+     [
+      1793176533126,
+      "151222.638958"
+     ]
+    ],
+    "pnlHistory": [
+     [
+      1793174640094,
+      "-276.311769"
+     ],
+     [
+      1793176533126,
+      "408.642719"
+     ]
+    ],
+    "vlm": "5654421.9100000001"
+   }
+  ],
+  [
+   "week",
+   {
+    "accountValueHistory": [
+     [
+      1793174640094,
+      "150537.401968"
+     ],
+     [
+      1793176533126,
+      "151222.638958"
+     ]
+    ],
+    "pnlHistory": [
+     [
+      1793174640094,
+      "5717.037074"
+     ],
+     [
+      1793176533126,
+      "6401.991562"
+     ]
+    ],
+    "vlm": "38985275.9799999967"
+   }
+  ],
+  [
+   "month",
+   {
+    "accountValueHistory": [
+     [
+      1793150640066,
+      "150193.951816"
+     ],
+     [
+      1793176533126,
+      "151222.638958"
+     ]
+    ],
+    "pnlHistory": [
+     [
+      1793150640066,
+      "36176.101453"
+     ],
+     [
+      1793176533126,
+      "37202.788953"
+     ]
+    ],
+    "vlm": "151116871.8400000036"
+   }
+  ],
+  [
+   "allTime",
+   {
+    "accountValueHistory": [
+     [
+      1792856640061,
+      "148634.566536"
+     ],
+     [
+      1793176533126,
+      "151222.638958"
+     ]
+    ],
+    "pnlHistory": [
+     [
+      1792856640061,
+      "322525.902697"
+     ],
+     [
+      1793176533126,
+      "325069.736735"
+     ]
+    ],
+    "vlm": "1839893382.9300000668"
+   }
+  ],
+  [
+   "perpDay",
+   {
+    "accountValueHistory": [
+     [
+      1793174640094,
+      "150537.401968"
+     ],
+     [
+      1793176533126,
+      "151222.638958"
+     ]
+    ],
+    "pnlHistory": [
+     [
+      1793174640094,
+      "-276.311769"
+     ],
+     [
+      1793176533126,
+      "408.642719"
+     ]
+    ],
+    "vlm": "5654421.9100000001"
+   }
+  ],
+  [
+   "perpWeek",
+   {
+    "accountValueHistory": [
+     [
+      1793174640094,
+      "150537.401968"
+     ],
+     [
+      1793176533126,
+      "151222.638958"
+     ]
+    ],
+    "pnlHistory": [
+     [
+      1793174640094,
+      "5717.037074"
+     ],
+     [
+      1793176533126,
+      "6401.991562"
+     ]
+    ],
+    "vlm": "38985275.9799999967"
+   }
+  ],
+  [
+   "perpMonth",
+   {
+    "accountValueHistory": [
+     [
+      1793150640066,
+      "150193.951816"
+     ],
+     [
+      1793176533126,
+      "151222.638958"
+     ]
+    ],
+    "pnlHistory": [
+     [
+      1793150640066,
+      "36176.101595"
+     ],
+     [
+      1793176533126,
+      "37202.789095"
+     ]
+    ],
+    "vlm": "151116871.8400000036"
+   }
+  ],
+  [
+   "perpAllTime",
+   {
+    "accountValueHistory": [
+     [
+      1792856640061,
+      "148634.566536"
+     ],
+     [
+      1793176533126,
+      "151222.638958"
+     ]
+    ],
+    "pnlHistory": [
+     [
+      1792856640061,
+      "321461.312697"
+     ],
+     [
+      1793176533126,
+      "324005.146735"
+     ]
+    ],
+    "vlm": "1839893382.9300000668"
+   }
+  ]
+ ],
+ "legendPortfolio": [
+  [
+   "day",
+   {
+    "accountValueHistory": [
+     [
+      1793175000020,
+      "629116.95037"
+     ],
+     [
+      1793176275337,
+      "634775.786489"
+     ]
+    ],
+    "pnlHistory": [
+     [
+      1793175000020,
+      "114462.341097"
+     ],
+     [
+      1793176275337,
+      "120121.177216"
+     ]
+    ],
+    "vlm": "13524.24"
+   }
+  ],
+  [
+   "week",
+   {
+    "accountValueHistory": [
+     [
+      1793175000020,
+      "629116.95037"
+     ],
+     [
+      1793176275337,
+      "634775.786489"
+     ]
+    ],
+    "pnlHistory": [
+     [
+      1793175000020,
+      "41211.043144"
+     ],
+     [
+      1793176275337,
+      "46869.879263"
+     ]
+    ],
+    "vlm": "1977845.23"
+   }
+  ],
+  [
+   "month",
+   {
+    "accountValueHistory": [
+     [
+      1793150063887,
+      "605715.514388"
+     ],
+     [
+      1793176275337,
+      "634775.786489"
+     ]
+    ],
+    "pnlHistory": [
+     [
+      1793150063887,
+      "-225703.160479"
+     ],
+     [
+      1793176275337,
+      "-196651.028378"
+     ]
+    ],
+    "vlm": "14311449.8000000007"
+   }
+  ],
+  [
+   "allTime",
+   {
+    "accountValueHistory": [
+     [
+      1793142948484,
+      "637557.057507"
+     ],
+     [
+      1793176275337,
+      "634775.786489"
+     ]
+    ],
+    "pnlHistory": [
+     [
+      1793142948484,
+      "165164.187507"
+     ],
+     [
+      1793176275337,
+      "162369.896489"
+     ]
+    ],
+    "vlm": "36504351.5300000012"
+   }
+  ],
+  [
+   "perpDay",
+   {
+    "accountValueHistory": [
+     [
+      1793175000020,
+      "210680.441827"
+     ],
+     [
+      1793176275337,
+      "207223.141252"
+     ]
+    ],
+    "pnlHistory": [
+     [
+      1793175000020,
+      "114462.322538"
+     ],
+     [
+      1793176275337,
+      "120121.151963"
+     ]
+    ],
+    "vlm": "13524.24"
+   }
+  ],
+  [
+   "perpWeek",
+   {
+    "accountValueHistory": [
+     [
+      1793175000020,
+      "210680.441827"
+     ],
+     [
+      1793176275337,
+      "207223.141252"
+     ]
+    ],
+    "pnlHistory": [
+     [
+      1793175000020,
+      "41210.424634"
+     ],
+     [
+      1793176275337,
+      "46869.254059"
+     ]
+    ],
+    "vlm": "1977845.23"
+   }
+  ],
+  [
+   "perpMonth",
+   {
+    "accountValueHistory": [
+     [
+      1793150063887,
+      "187287.145845"
+     ],
+     [
+      1793176275337,
+      "207223.141252"
+     ]
+    ],
+    "pnlHistory": [
+     [
+      1793150063887,
+      "-225703.385282"
+     ],
+     [
+      1793176275337,
+      "-196651.259875"
+     ]
+    ],
+    "vlm": "14311449.8000000007"
+   }
+  ],
+  [
+   "perpAllTime",
+   {
+    "accountValueHistory": [
+     [
+      1793118235088,
+      "209088.5244"
+     ],
+     [
+      1793176275337,
+      "207223.141252"
+     ]
+    ],
+    "pnlHistory": [
+     [
+      1793118235088,
+      "133468.6544"
+     ],
+     [
+      1793176275337,
+      "162359.431252"
+     ]
+    ],
+    "vlm": "36504351.5300000012"
+   }
+  ]
+ ]
+}

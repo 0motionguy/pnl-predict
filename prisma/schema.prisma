@@ -1,0 +1,308 @@
+// PNL Predict: the subset of the app's Prisma schema this library reads and writes.
+// Copied from the app's schema: the generator and datasource, the ten Predict* models (fields unchanged), the
+// Config row (the `predict.on` switch and the worker's lease), the two app tables the referral door reads
+// (ReferralCode, XIdentityWallet), whose relation fields to tables outside this repo are left out (columns unchanged),
+// and the columns of the perps board's TrackedTrader table that the trader form reads (form.ts).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+// Prisma 7: the connection URL comes from prisma.config.ts (CLI) and the PrismaPg driver adapter (runtime).
+datasource db {
+  provider = "postgresql"
+}
+
+/// One key, one value. Predict reads `predict.on` (its switch, port/switches.ts) and keeps the worker's lease here.
+model Config {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+/// The app's referral codes (read only by port/referral.ts). In the app this table also has its bindings.
+model ReferralCode {
+  /// The slug itself — lowercase, and the whole identity. `/r/<code>`.
+  code      String   @id
+  /// Whose link it is. No foreign key: there is no user table, and a wallet is
+  /// an address that proved a signature.
+  wallet    String
+  /// "default" | "vanity".
+  kind      String
+  createdAt DateTime @default(now())
+
+  @@unique([wallet, kind])
+}
+
+/// The app's link between a wallet and an X account (read only by port/referral.ts). In the app it also has its
+/// relation to the X identity row.
+model XIdentityWallet {
+  wallet        String    @id
+  xUserId       String
+  /// "privy_embedded" | "session".
+  via           String
+  /// Privy's wallet id for a `privy_embedded` wallet.
+  privyWalletId String?
+  linkedAt      DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([xUserId])
+}
+
+/// One trader on one of the app's boards (read only by form.ts, for the perps board's rows). In the app this table has
+/// many more columns (each board's own figures, names, faces, follows); only the columns form.ts reads, and the keys,
+/// are declared here. A perps row's last measurement is `profile.directory.perps` (src/lib/perps/block.ts).
+model TrackedTrader {
+  id            String   @id @default(cuid())
+  /// The account the row is about: on a perps row, the venue wallet (lower-case for an EVM address).
+  sourceActorId String?
+  /// The board: `perps` and `perps-ultra` are the perps board's two divisions.
+  source        String
+  externalId    String
+  /// Today's rank inside its board, 1-based; null once the trader is off the board.
+  rank          Int?
+  profile       Json?
+  snapshotAt    DateTime
+
+  @@unique([source, externalId])
+  @@index([source, rank])
+  @@index([source, sourceActorId])
+}
+
+/// PNL PREDICT (src/lib/predict). Devnet test funds only. One row per curated market,
+/// written by an operator action (or the worker for a listed round) BEFORE its engine market is created: the engine id
+/// is PNL's own draw, so the market's address is known whatever happens to the create's answer. A round is unique per
+/// (pairKey, slotStart), so two workers can never open one slot twice. `subjects`, `rules` and `beneficiaries` are
+/// frozen at open. `status`: draft | open | closed | observing | awaiting_verification | resolved | void.
+/// SQL: prisma/sql/2026-12-05-zz-predict.sql.
+model PredictMarket {
+  id                         String    @id @default(cuid())
+  slug                       String    @unique
+  category                   String
+  template                   String
+  round                      Boolean   @default(false)
+  question                   String
+  yesLabel                   String
+  noLabel                    String
+  subjects                   Json
+  rules                      Json
+  beneficiaries              Json
+  /// A declared instrument link (e.g. "BTC") for the chart strip; null for none.
+  instrument                 String?
+  opensAt                    DateTime  @db.Timestamptz(3)
+  closesAt                   DateTime  @db.Timestamptz(3)
+  measureFrom                DateTime  @db.Timestamptz(3)
+  observesAt                 DateTime  @db.Timestamptz(3)
+  resolvesAfter              DateTime  @db.Timestamptz(3)
+  status                     String    @default("draft")
+  engineMarketId             BigInt    @unique
+  marketAddress              String    @unique
+  yesMint                    String?
+  noMint                     String?
+  authority                  String
+  seedMicro                  BigInt
+  initialPriceBps            Int
+  /// The create transaction, stored signed BEFORE its broadcast; a retry resends these bytes.
+  createSignature            String?   @unique
+  createTransactionBase64    String?
+  createLastValidBlockHeight BigInt?
+  /// Rounds only: the listed pair and the slot.
+  pairKey                    String?
+  slotStart                  DateTime? @db.Timestamptz(3)
+  /// The latest stored YES price (0..1) from the chain, and when.
+  priceYes                   Float?
+  priceReadAt                DateTime? @db.Timestamptz(3)
+  /// The latest take-back step signed (operator `reclaim`), and when nothing of the seed was left.
+  seedReclaimSignature       String?
+  seedReclaimedAt            DateTime? @db.Timestamptz(3)
+  /// The worker's discovery: every finalized transaction on the market's account up to this signature was looked at
+  /// (src/lib/predict/discover.ts); the market swept longest ago goes first.
+  sweptSignature             String?
+  sweptAt                    DateTime? @db.Timestamptz(3)
+  /// A backlog longer than one pass lists: where the last page listed began; the next pass lists from there down.
+  sweptBefore                String?
+  createdBy                  String
+  createdAt                  DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt                  DateTime  @updatedAt @db.Timestamptz(3)
+
+  @@unique([pairKey, slotStart])
+  @@index([status, closesAt])
+}
+
+/// One stored source reading, insert-once per (market, subject, observation): `start`, `end`, or `interim:<minute>`.
+/// `value` is Hyperliquid's all-time perps PnL exactly as written (text); `rawText` the whole answer for start and end
+/// readings (interim ones keep only the value), with its sha256, so anyone can check a result.
+model PredictEvidence {
+  id          String   @id @default(cuid())
+  marketId    String
+  subject     String
+  observation String
+  role        String
+  sourceAt    DateTime @db.Timestamptz(3)
+  readAt      DateTime @db.Timestamptz(3)
+  value       String
+  sha256      String
+  rawText     String?
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+
+  @@unique([marketId, subject, observation])
+}
+
+/// ONE decision per market, computed from stored evidence only, never from a fresh read: a retry cannot flip it. The
+/// signed resolve bytes are stored before they are sent; a retry resends the same bytes.
+model PredictDecision {
+  marketId                    String    @id
+  side                        String
+  evidenceVersion             Int
+  values                      Json
+  decidedBy                   String
+  decidedAt                   DateTime  @default(now()) @db.Timestamptz(3)
+  resolveSignature            String?   @unique
+  resolveTransactionBase64    String?
+  resolveLastValidBlockHeight BigInt?
+  resolvedAt                  DateTime? @db.Timestamptz(3)
+}
+
+/// A pick or a claim. A relayed one is written at build (`built`, keyed by its message hash) and becomes `pending`
+/// with its signature BEFORE the broadcast; one the sweep found on chain is written as `booked` with source `sweep`.
+/// Booked only from a FINALIZED read of the transaction's own balances, once per signature. `state`: built | pending
+/// | booked | failed | expired. `creatorReceiptMicro` is PNL's real fee receipt for this signature.
+model PredictTrade {
+  id                   String    @id @default(cuid())
+  marketId             String
+  kind                 String
+  wallet               String
+  walletKind           String
+  side                 String?
+  amountInMicro        BigInt?
+  minOutMicro          BigInt?
+  messageHash          String?   @unique
+  signature            String?   @unique
+  state                String    @default("built")
+  source               String    @default("relay")
+  refCode              String?
+  lastValidBlockHeight BigInt?
+  tokensOutMicro       BigInt?
+  usdcInMicro          BigInt?
+  creatorReceiptMicro  BigInt?
+  claimPaidMicro       BigInt?
+  slot                 BigInt?
+  blockTime            DateTime? @db.Timestamptz(3)
+  errorDetail          String?
+  createdAt            DateTime  @default(now()) @db.Timestamptz(3)
+  sentAt               DateTime? @db.Timestamptz(3)
+  bookedAt             DateTime? @db.Timestamptz(3)
+  /// Who asked, hashed (an IPv6 /64 or one IPv4 address; its /48 or /24): the lasting rations count these.
+  callerHash           String?
+  networkHash          String?
+  /// The build came with a PNL session for this same wallet: the report counts such a wallet as an account.
+  signedIn             Boolean   @default(false)
+  /// The account rent PNL's fund wallet pays in this transaction (0 when none, or when the wallet pays its own).
+  rentLamports         BigInt?
+  /// When the worker's sweep last looked at this trade: it takes the longest unchecked first, so a trade it cannot
+  /// settle or book yet never keeps the others waiting.
+  checkedAt            DateTime? @db.Timestamptz(3)
+
+  @@index([marketId, state])
+  @@index([state, checkedAt])
+  @@index([wallet, marketId])
+  @@index([state, createdAt])
+  @@index([callerHash, createdAt])
+  @@index([networkHash, createdAt])
+}
+
+/// What one booked trade's fee receipt owes: `trader` (to a frozen beneficiary's key, held until that trader claims
+/// their PNL profile), `referral` (40% of PNL's half, to the wallet's bound referrer) and `pnl`. Unique per trade,
+/// kind and beneficiary, so a trade is never booked twice. Never written to the app's referral ledger.
+model PredictAccrual {
+  id          String   @id @default(cuid())
+  tradeId     String
+  marketId    String
+  kind        String
+  beneficiary String
+  amountMicro BigInt
+  status      String   @default("held")
+  payoutId    String?
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+
+  @@unique([tradeId, kind, beneficiary])
+  @@index([beneficiary, status])
+}
+
+/// A payout of held earnings (judging week), copying the pass payout's state machine: pending | sending | paid. The
+/// signed bytes and their expiry are stored as `sending` BEFORE the broadcast; a retry resends those bytes.
+model PredictPayout {
+  id                   String    @id @default(cuid())
+  beneficiary          String
+  kind                 String
+  wallet               String
+  amountMicro          BigInt
+  status               String    @default("pending")
+  signature            String?   @unique
+  transactionBase64    String?
+  lastValidBlockHeight BigInt?
+  attempts             Int       @default(0)
+  errorDetail          String?
+  createdAt            DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt            DateTime  @updatedAt @db.Timestamptz(3)
+  paidAt               DateTime? @db.Timestamptz(3)
+
+  @@index([status, createdAt])
+}
+
+/// Every test-dollar hand-out the fund call made or refused: the rations count these rows, so they survive a restart.
+/// `callerHash` is the hashed network address (an IPv6 /64 is one caller); never the address itself.
+model PredictFunding {
+  id          String   @id @default(cuid())
+  wallet      String
+  walletKind  String
+  callerHash  String
+  networkHash String?
+  source      String
+  amountMicro BigInt
+  signature   String?
+  state       String
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([wallet, createdAt])
+  @@index([callerHash, createdAt])
+  @@index([networkHash, createdAt])
+  @@index([createdAt])
+}
+
+model PredictOperatorAction {
+  id               String   @id @default(cuid())
+  tool             String
+  target           String
+  actorFingerprint String
+  digest           String
+  ticket           String
+  before           Json
+  after            Json
+  chainEvidence    Json
+  createdAt        DateTime @default(now()) @db.Timestamptz(3)
+
+  @@unique([tool, target, digest])
+  @@index([target, createdAt])
+}
+
+/// A wallet's Predict referrer: the sharer's code from the link, bound at the wallet's first booked trade (where the
+/// signature proves the wallet is held). One per wallet. Never one of the app's own referral bindings, never a pass referrer.
+model PredictReferral {
+  wallet  String   @id
+  code    String
+  tradeId String
+  boundAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([code])
+}
+
+/// The YES price of an open market, stored once a minute from the chain (observed market data, so a Float).
+model PredictPrice {
+  marketId String
+  at       DateTime @db.Timestamptz(3)
+  yes      Float
+
+  @@id([marketId, at])
+}
